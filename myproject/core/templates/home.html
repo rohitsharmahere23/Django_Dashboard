@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .nav {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .nav a {
+            margin-right: 15px;
+            color: #2196F3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav a:hover {
+            text-decoration: underline;
+        }
+        .user-info {
+            float: right;
+            color: #666;
+        }
+        .logout-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .logout-btn:hover {
+            background-color: #da190b;
+        }
+        .messages {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .messages .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .messages .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 8px;
+        }
+        .section h2 {
+            margin-top: 0;
+            color: #555;
+        }
+        .section a {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        .section a:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <h1>DASHBOARD</h1>
+    <p>Django templates are working!</p>
+
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="nav">
+        {% if user.is_authenticated %}
+        <span class="user-info">
+            Logged in as: <strong>{{ user.username }}</strong>
+            <a href="/logout/" class="logout-btn">Logout</a>
+        </span>
+        {% else %}
+        <a href="/login/">Login</a>
+        <a href="/signup/">Sign Up</a>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>📚 Students</h2>
+        <p>View all students in the database</p>
+        <a href="/students/">View Students</a>
+    </div>
+
+    <div class="section">
+        <h2>🎓 Courses</h2>
+        <p>View all available courses</p>
+        <a href="/courses/">View Courses</a>
+    </div>
+</body>
+</html>
